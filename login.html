@@ -2,45 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Reset Password | My Taskflow</title>
+  <title>Login | My Taskflow</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body onload="prefillResetEmail()">
-  <div class="app-title">My Taskflow</div>
+<body>
 
-  <main class="page">
-    <div class="container">
-      <div class="panel">
-        <div class="panel-header">
-          <h2>Reset Password</h2>
-          <p class="subtitle">Enter your email and set a new password.</p>
+<!-- FULL WIDTH TITLE -->
+<div class="app-title">
+  My Taskflow
+</div>
+
+<main class="page">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Login to manage your tasks faster.</p>
+      </div>
+
+      <form class="form-grid" onsubmit="login(); return false;">
+        <label class="field">
+          <span class="label">Email</span>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          >
+        </label>
+
+        <label class="field">
+          <span class="label">Password</span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Your password"
+            required
+          >
+        </label>
+
+        <div class="field-row">
+          <label class="checkbox-label">
+            <input type="checkbox" onclick="togglePasswordVisibility()">
+            Show password
+          </label>
         </div>
 
-        <form class="form-grid" onsubmit="resetPassword(); return false;">
-          <label class="field">
-            <span class="label">Email</span>
-            <input type="email" id="resetEmail" placeholder="you@example.com" required>
-          </label>
+        <button type="submit">Login</button>
+      </form>
 
-          <label class="field">
-            <span class="label">New password</span>
-            <input type="password" id="newPassword" placeholder="New password" required>
-          </label>
-
-          <label class="field">
-            <span class="label">Confirm new password</span>
-            <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
-          </label>
-
-          <div class="actions">
-            <button type="submit">Save new password</button>
-            <button type="button" class="secondary" onclick="window.location.href='login.html'">Back to login</button>
-          </div>
-        </form>
+      <div class="actions">
+        <button type="button" class="secondary" onclick="window.location.href='register.html'">
+          Create account
+        </button>
+        <button type="button" class="secondary" onclick="forgotPassword()">
+          Forgot password
+        </button>
       </div>
-    </div>
-  </main>
 
-  <script src="app.js?v=2"></script>
+      <p class="muted" style="margin: 14px 0 0 0;">
+        Tip: Fill email first, then click “Forgot password”.
+      </p>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
